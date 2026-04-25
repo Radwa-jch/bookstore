@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Book Management</title>
+    <link rel="stylesheet" href="admin_panel.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet"> 
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Admin Dashboard</h2>
+        <ul>
+            <li><a href="#add-book">Add Book</a></li>
+            <li><a href="./category.html">View Books</a></li>
+            <li><a href="#orders">Orders</a></li>
+            <li><a href="#">Settings</a></li>
+            <li><a href="#" id="admin-logout" style="display:none">Logout</a></li>
+        </ul>
+    </div>
+    
+    <div class="main-content">
+        <header>
+            <h1>Book Management Panel</h1>
+            <p>Welcome ,Admin. Manage your book inventory below.</p>
+        </header>
+        
+        <section id="add-book" class="form-section">
+            <h2>Add New Book</h2>
+            <form id="bookForm" enctype="multipart/form-data" method="POST" action="http://127.0.0.1:5000/books">
+
+            <!-- <form id="bookForm" enctype="multipart/form-data" method="POST" action="/add"> -->
+                <div class="form-group">
+                    <label for="title">Book Name</label>
+                    <input type="text" id="title" name="title" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="author">Author Name</label>
+                    <input type="text" id="author" name="author" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="price">Price ($)</label>
+                    <input type="number" id="price" name="price" step="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="image">Book Photo</label>
+                    <input type="file" id="image" name="image" accept="image/*" >
+                    <img id="imagePreview" src="" alt="Image Preview" style="display:none; max-width:200px; margin-top:10px; border-radius:8px;">
+                </div>
+                <div class="form-group">
+                <input type="text" id="image_url" name="image_url" placeholder="OR paste image link">
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" name="category" required>
+                        <option value="">Select Category</option>
+                        <option value="adventure _stories">Adventure Stories</option>
+                        <option value="biology">Biology</option>
+                        <option value="cookbooks_and_food">Cookbooks & Food</option>
+                        <option value="historical_fiction">Historical Fiction</option>
+                        <option value="maths">Maths</option>
+                        <option value="romance">Romance</option>
+                        <option value="science">Science</option>
+                        <option value="self_help">Self Help</option>
+                        <option value="short_stories">Short Stories</option>
+                        <option value="History">History</option>
+                        <option value="technology">Technology</option>
+
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-submit">Add Book</button>
+            </form>
+        </section>
+        
+        <section id="orders" class="form-section">
+            <h2>Orders</h2>
+            <div id="orders-list">Loading orders...</div>
+          </section>
+    </div>
+    
+    <script src="./js/api.js"></script>
+    <script src="./js/admin_panel.js"></script>
+    
+</body>
+</html>

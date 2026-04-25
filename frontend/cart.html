@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Cart</title>
+    <link rel="stylesheet" href="./global.css" />
+    <style>
+      .cart-container { max-width: 900px; margin: 30px auto; }
+      .cart-item { display:flex; gap:16px; align-items:center; padding:12px; border-bottom:1px solid #eee }
+      .cart-item img { width:64px; height:90px; object-fit:cover }
+      .cart-item .meta { flex:1 }
+      .qty { width:60px }
+      .actions button { margin-left:8px }
+      .empty { text-align:center; color:#777; padding:40px 0 }
+
+      :root {
+      --primary: #8B4513;     
+      --primary-dark: #5D2E0B;
+      --accent: #D4A373;       
+      --text: #2C1810;
+      --light: #F9F5F0;
+      --gray: #777;
+      --border: #E8D9C9;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-image:url(./images/home/oldbookpaper.jpg);
+      background-repeat: no-repeat;
+      background-size: cover;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    
+    .site-header {
+      background: var(--text);
+      color: white;
+      height: 100px;
+      padding: 20px 40px; 
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;            
+  align-items: center;        
+  justify-content: space-between;
+
+      
+    }
+
+    .site-header img{
+     width:150px;
+     height: 150px;
+    }
+
+    .cart-container {
+      max-width: 1100px;
+      margin: 40px auto;
+      background-color: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    }
+
+    .cart-header {
+      background: linear-gradient(80deg, var(--text), var(--primary-dark));
+      color: white;
+      padding: 30px;
+      text-align: center;
+      font-family: 'Amiri', serif;
+      font-size: 40px;
+      font-weight: bolder;
+      letter-spacing: 1px;
+    }
+
+    .cart-header span {
+      font-size: 18px;
+      opacity: 0.8;
+      display: block;
+      margin-top: 8px;
+    }
+
+    .cart-body {
+      padding: 30px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      padding: 25px 0;
+      margin:0 10px 0 10px;
+      border-bottom: 1px solid var(--border);
+      transition: all 0.4s ease;
+    }
+
+    .cart-item:hover {
+      transform: translateY(-5px);
+      background: #fdfaf7;
+      border-radius: 16px;
+      margin: 10px 0;
+      padding: 25px 20px;
+      box-shadow: 0 10px 25px rgba(139, 69, 19, 0.07);
+    }
+
+    .book-cover {
+      width: 100px;
+      height: 150px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      flex-shrink: 0;
+      border: 3px solid var(--accent);
+    }
+
+    .book-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .book-info {
+      flex: 1;
+    }
+
+
+    .cart-item .meta div strong {
+  color: var(--primary-dark);
+  font-family: 'Amiri', serif;
+  font-size: 22px;
+  font-weight: 700;
+      margin-bottom: 8px;
+}
+
+.cart-item .meta div:last-child {
+  color: var(--accent) !important;
+  font-size: 16px;
+  margin-bottom: 12px;
+
+}
+  
+    .cart-item > div:nth-of-type(2) {
+  color:var(--primary-dark);
+  font-size: 22px;
+  font-weight: 700;
+  font-family: 'Amiri', serif;
+  margin: 12px 0;
+}
+
+   
+    .cart-item .actions button:last-child {
+      background: var(--primary);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.cart-item .actions button:last-child:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+.cart-item .actions button:first-child {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+
+.cart-item .actions button:first-child:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+    
+    .qty {
+  width: 70px;
+  height: 40px;
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--text);
+  background: var(--light);
+  outline: none;
+  transition: .3s;
+}
+
+.qty:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 8px rgba(139, 69, 19, 0.4);
+}
+    .qty button {
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .qty button:hover {
+      background: var(--primary);
+      transform: scale(1.1);
+    }
+
+    .qty span {
+      min-width: 40px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .cart-container > div strong {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-right: 30px;
+}
+
+
+#cart-total {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--primary);
+  font-family: 'Amiri', serif;
+  margin-right: 40px;
+}
+
+  
+
+    .cart-container .empty {
+      text-align: center;
+      padding: 100px 20px;
+      color: var(--gray);
+      font-family: 'Amiri', serif;
+      font-size: 35px;
+      margin: 20px 0;
+    }
+    .return {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.return:hover {
+  background: var(--primary-dark);
+}
+
+.return a {
+  color: white;
+  text-decoration: none;
+}
+
+.order-btn-container {
+  text-align: right;
+  margin: 20px 60px;
+}
+
+.order-btn {
+  background: var(--primary);
+  color: white;
+  padding: 12px 25px;
+  border-radius: 10px;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+
+.modal-box {
+  background: white;
+  width: 400px;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.modal-box h2 {
+  margin-bottom: 15px;
+}
+
+.address-input {
+  width: 90%;
+  padding: 10px;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.modal-actions {
+  margin-top: 20px;
+}
+
+.confirm-btn,
+.cancel-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+.confirm-btn {
+  background: var(--primary);
+}
+
+.cancel-btn {
+  background: #888;
+}
+
+
+    
+    </style>
+  </head>
+  <body>
+
+    <header class="site-header">
+      <img src="./images/logo/logo_home.svg">
+
+      <button class="return">
+        <a href="./index.html">Return Home</a>      
+      </button>
+  
+    </header>
+  
+    <div class="cart-container">
+      <div class="cart-header">
+       My Cart
+        <span>Enjoy an unforgettable reading experience</span>
+      </div>
+      <div id="cart-list">Loading...</div>
+      <div style="margin-top:20px;text-align:right">
+        <strong>Total: </strong><span id="cart-total">0.00</span>
+      </div>
+      </div>
+    </div>
+    
+
+    <div class="order-btn-container">
+      <button id="place-order-btn" class="order-btn">Order Now</button>
+    </div>
+    
+    
+    <div id="order-modal" class="modal">
+      <div class="modal-box">
+        <h2>Order Details</h2>
+    
+        <input
+          id="order-address"
+          type="text"
+          placeholder="Your address..."
+          class="address-input"
+        >
+    
+        <input
+          id="order-phone"
+          type="tel"
+          placeholder="Phone number"
+          class="address-input"
+          style="margin-top:10px"
+          pattern="01[0-9]{9}"
+        >
+    
+        <div class="modal-actions">
+          <button id="confirm-order" class="confirm-btn">Confirm</button>
+          <button id="cancel-order" class="cancel-btn">Cancel</button>
+        </div>
+      </div>
+    </div>
+    <script src="./js/api.js"></script>
+    <script src="./js/navbar.js"></script>
+    <script src="./js/cart.js"></script>
+  </body>
+</html>

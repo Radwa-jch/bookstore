@@ -1,0 +1,261 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+background-image: url('./images/about/backgro.jpg'); 
+background-repeat: no-repeat;
+background-size: cover;   
+color: #333;
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background-color: #5D2E0B;
+    color: white;
+    padding: 20px;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+
+.sidebar h2 {
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    margin-bottom: 15px;
+}
+
+.sidebar ul li a {
+    color: white;
+    text-decoration: none;
+    display: block;
+    padding: 10px;
+    border-radius: 5px;
+    transition:  0.3s;
+}
+
+.sidebar ul li a:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+
+.main-content {
+    margin-left: 250px;
+    flex: 1;
+    padding: 20px;
+}
+
+header {
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    color: #5D2E0B; 
+}
+
+header p {
+    font-size: 1.1em;
+    color: #5D2E0B;
+}
+
+
+.form-section {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+}
+
+.form-section h2 {
+    margin-bottom: 20px;
+    color: #5D2E0B;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.btn-submit {
+    background-color: #5D2E0B;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1em;
+    cursor: pointer;
+    transition:  0.3s;
+}
+
+.btn-submit:hover {
+    background-color:#8B4513;
+}
+
+
+.books-section h2 {
+    margin-bottom: 20px;
+    color: #5e433b;
+}
+
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.book-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.book-card img {
+    max-width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+.book-card h3 {
+    margin-bottom: 10px;
+    color: #5e433b;
+}
+
+.book-card p {
+    margin-bottom: 5px;
+    font-size: 0.9em;
+}
+
+.form-group #category {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1em;
+   
+}
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+    }
+    .main-content {
+        margin-left: 0;
+    }
+    .books-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.order-actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+  }
+  
+  .order-actions button {
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.2s ease;
+  }
+  
+  .order-actions .accept {
+    background: #4CAF50;
+    color: white;
+  }
+  
+  .order-actions .reject {
+    background: #f44336;
+    color: white;
+  }
+  
+  .order-actions .shipped {
+    background: #2196F3;
+    color: white;
+  }
+  
+  .order-actions button:hover {
+    opacity: 0.85;
+  }
+
+  .order-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55);
+  }
+  
+  .order-card h3 {
+    margin-bottom: 8px;
+    color: #333;
+  }
+  
+  .order-items {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+  }
+  
+  .order-items li {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+  }
+  
+  .order-total {
+    font-weight: bold;
+    text-align: right;
+    margin-top: 8px;
+    font-size: 16px;
+  }
